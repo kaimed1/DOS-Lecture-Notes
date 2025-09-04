@@ -1,0 +1,110 @@
+Introductory Assignments and Purpose
+
+The instructor began by explaining the importance of the early assignments. These are designed not only as tasks but as ways for the instructor to understand students and prepare them for the course.
+
+1. Autobiography
+
+    The goal is to gain a deeper understanding of each student’s background, interests, and potential challenges.
+    This helps the instructor adapt assignments to better fit the class.
+    Over time, autobiographies also allow observation of how students grow and change over multiple semesters.
+
+2. Resume or CV
+
+    Initially created as a sophomore-level assignment to force students to have a resume ready for job fairs.
+    Now, it mainly ensures that each student has an up-to-date resume.
+    It is not meant to be overly stressful; provide a current version.
+
+3. Linux Smoke Test (PG-2 Assignment)
+
+    Checks basic ability to use Linux on OU’s systems.
+    Intended to verify resources are available and help debug any setup problems early.
+    Students should begin early, since many last-minute issues occur with VPN access, especially off campus.
+    Machines available for use are older desktops in Devon, but they have the required tools installed.
+
+4. Git Smoke Test
+
+    A refresher for those who have used Git, and an introduction for those who have not.
+    Students will practice pushing code to repositories that trigger automated builds and tests (continuous integration and delivery).
+    Builds the habit of testing early and automating testing workflows.
+
+Programming Assignments
+
+The first major assignment, PG-0 (C++ Refresher), focuses on programming fundamentals within the context of testing and build systems.
+
+ Students will implement two small interpreters:
+
+  1. List Manager: insert entries, remove entries, and print the list.
+  2. Key-Value Store: insert, delete, and print entries in a dictionary-like structure.
+ Students may use built-in data structures; the difficulty lies not in coding but in testing and integration.
+ Requirements include:
+
+   Writing and integrating test cases.
+   Achieving 100% code coverage.
+   Running all tests under a memory leak detection tool (Valgrind) to ensure no leaks occur.
+
+Testing, Code Coverage, and Build Systems
+
+The instructor emphasized the importance of structured testing and automation.
+
+ Testing Correctness
+
+   Code should be tested with various inputs (no arguments, multiple arguments, even/odd numbers).
+   No single test covers every branch of code, so multiple runs are needed.
+   Students should design a test suite to ensure all executable lines are covered.
+
+ Build Automation
+
+   Manual compilation and execution is inefficient; instead, use Makefiles.
+   Targets can include building, running, cleaning, and testing code.
+   Make provides a standard, widely available tool for automating builds and linking dependencies.
+
+ Code Coverage Tools
+
+   Tools like `gcov` track which lines of code execute during tests.
+   Students must analyze results and create sufficient tests to reach full coverage.
+   Coverage reports highlight untested branches and indicate how many times each line was executed.
+
+ Memory Leak Detection
+
+   Using Valgrind, students will run their test suites with instrumentation for memory access.
+   The tool helps identify unfreed allocations, invalid memory reads/writes, and uses of uninitialized values.
+   Reports include specific line references and stack traces for debugging.
+   Students are expected to resolve all memory issues until no leaks are detected.
+
+Reading and Reflection Assignments
+
+The course includes several types of reading and media assignments:
+
+ Queueing Theory
+
+   First assigned reading/video.
+   Dense but foundational for understanding system performance.
+   Provides abstractions for analyzing and predicting resource use.
+   Reflections require students to summarize, connect ideas, and raise questions.
+
+ Other Readings
+
+   Conference talks, tutorials, and research papers related to distributed systems and system performance.
+   The early reflections will be done individually, while later ones may involve group work and presentations.
+   The operating systems book Operating Systems: Three Easy Pieces will be used to provide deeper context on resource management, concurrency, and virtualization.
+
+Participation Category
+
+Participation is graded not by attendance but through contributions to professional and academic development.
+
+ Students must earn 10 participation points (worth 10% of the grade).
+ Opportunities include:
+
+   Attending talks or events.
+   Writing thorough reading notes to share with the class.
+   Applying for jobs related to distributed systems (each application counts).
+ The instructor maintains a long list of eligible activities.
+ Students who fail to earn points typically do so because they neglect to submit proof or fail to communicate.
+
+Class Structure and Approach
+
+ The course front-loads smaller, simpler assignments so that later, more complex ones are balanced out.
+ Labs will focus heavily on continuous integration and testing practices.
+ Lecture time will generally be minimal after the initial weeks. Instead, class sessions will be driven by labs and problem areas where students struggle.
+ The overall emphasis is on systematic development practices: building with automation, testing thoroughly, detecting memory issues early, and connecting theoretical knowledge to practice.
+
