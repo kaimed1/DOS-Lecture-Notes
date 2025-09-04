@@ -1,1 +1,1 @@
-# DOS-Lecture-Notes
+# Distributed Operating Systems Notes and Projects
