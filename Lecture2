@@ -1,0 +1,125 @@
+COURSE LECTURE SUMMARY
+
+1. SCHEDULING GOALS AND POLICY TRADEOFFS
+
+* Systems must convert limited resources (CPU, memory, I/O) into service that meets requirements. Policy choices determine which requirement is prioritized.
+* Common goals:
+
+  * Minimize response time (interactive feel; users perceive snappiness).
+  * Maximize throughput (jobs completed per unit time).
+  * Maximize utilization (keep expensive resources busy).
+* Policies chosen by an OS scheduler (or any scheduler) reflect which metric matters most. Example: mobile OS may prioritize UI responsiveness over background tasks; batch clusters often prioritize utilization.
+
+2. THE READY QUEUE AND OS SCHEDULING
+
+* The OS maintains a ready queue of runnable processes/threads awaiting CPU time.
+* The scheduler applies a policy (e.g., FIFO, SJF, priority, RR, MLFQ) to choose the next runnable entity based on goals like response time or fairness.
+
+3. BATCH SCHEDULING ON SUPERCOMPUTERS (SLURM/SCHOONER)
+
+* HPC clusters are many interconnected machines; users submit jobs to a scheduler rather than running directly on nodes.
+* You specify a job script with resource requests (nodes, CPUs, memory, time).
+* The scheduler (e.g., Slurm on OU’s Schooner) matches queued jobs to available resources.
+* Batch environments emphasize high utilization. Consequences:
+
+  * Long queues near deadlines; wait time can grow significantly.
+  * From the user’s perspective, start delay may be large even though the system is “efficient” overall.
+* Contrast with interactive systems (e.g., a café or phone UI) where minimizing individual wait time matters more than 100% utilization.
+
+4. QUEUEING ABSTRACTION AND NETWORKS OF QUEUES
+
+* Many systems can be modeled as queues (arrivals, service, departures).
+* Simple models: single queue feeding one server.
+* Complex models: networks of queues representing multi-stage processes (e.g., laundry: washer → dryer → folding).
+* Modeling enables questions such as: expected waiting time, required capacity to meet a target SLA, or the number/type of servers needed. Can be reasoned analytically or via simulation (with real or synthetic traces).
+
+5. HARDWARE-LEVEL QUEUES AND STORAGE EXAMPLE
+
+* Queues exist in hardware too (device buffers, I/O submission/completion queues).
+* Storage evolution:
+
+  * HDDs (spinning disks): mechanical seek/rotation overhead → higher latency.
+  * SSDs (flash): no moving parts → lower latency and higher IOPS.
+  * NVMe: uses PCIe and queue pairs to allow deep parallelism and fine-grained requests; tuning queue depth trades latency for throughput.
+* Benchmarks often report IOPS and latency versus queue depth; higher depth tends to improve throughput at the cost of latency.
+
+6. MULTI-OBJECTIVE OPTIMIZATION AND THE PARETO FRONTIER
+
+* Real designs involve multiple, competing objectives (e.g., response time vs throughput vs cost).
+* Feasible designs define a space with a Pareto frontier (Pareto-optimal set). Moving along the frontier improves one metric while degrading another.
+* External constraints (budget, SLAs) select a point on the frontier; designs to the “left” are suboptimal, to the “right” infeasible.
+
+7. FROM HARDWARE TO OS TO CONTAINERS: LAYERED MODEL
+
+* Hardware model: CPU executes instructions by fetching, decoding, issuing control signals; memory holds code/data; instruction pointer advances or jumps.
+* OS abstraction:
+
+  * Time-sharing creates the illusion that each program owns the CPU.
+  * Virtual memory provides each process an isolated address space distinct from physical memory.
+  * Hardware support (privilege levels, control registers) plus OS code enforces isolation.
+
+8. PROCESSES, THREADS, AND FORK
+
+* Program vs process:
+
+  * Program: passive code on disk.
+  * Process: running instance with its own CPU context (registers) and virtual address space.
+* fork():
+
+  * Creates a child process with a near-identical state at the fork point.
+  * Parent and child receive different return values (parent gets child PID > 0; child gets 0) so they can diverge in behavior.
+* Threads share an address space but have separate CPU contexts; processes do not share address spaces by default.
+
+9. INTERPROCESS COMMUNICATION (IPC)
+
+* Because processes are isolated, communication requires IPC:
+
+  * Files, pipes, message queues, shared memory, sockets.
+* Containers build on process isolation by constraining namespaces (process IDs, filesystems, networks) to limit what a process can see and interact with.
+
+10. DIRECT EXECUTION VS SYSTEM CALLS
+
+* Direct hardware access by user programs is unsafe and non-portable.
+* Instead, programs invoke system calls (read, write, open, etc.).
+* System calls:
+
+  * Trigger a privilege transition (user → kernel), dispatch to OS handlers using predefined ABI conventions (registers/stack), then return to user mode with results.
+  * Provide a stable, abstract interface to diverse hardware.
+
+11. PRIVILEGE LEVELS AND PROTECTION
+
+* CPUs expose user and privileged (kernel) modes.
+* Only kernel mode can modify critical control structures (e.g., syscall tables, interrupt vectors, MMU mappings).
+* Illegal privileged access from user mode causes traps and process termination.
+
+12. PREEMPTIVE MULTITASKING AND CONTEXT SWITCHING
+
+* A periodic hardware timer interrupt allows the OS to preempt a running process and schedule another (time slicing).
+* Context switch:
+
+  * Save the outgoing process’s CPU state (registers, program counter, stack pointer) and restore the incoming process’s state.
+  * Also maintain MMU/virtual memory state as needed.
+* Cooperative (non-preemptive) models rely on programs to yield; historically fragile for general-purpose systems, but still used in constrained or real-time scenarios.
+
+13. PRACTICAL IMPLICATIONS FOR COURSE WORK
+
+* Expect to reason about scheduling goals and to recognize policy/goal alignment:
+
+  * Interactive systems: bias toward response time and tail latency.
+  * Batch/HPC: bias toward utilization and throughput.
+* When tuning systems (software or hardware), be explicit about which metric you’re optimizing and why; expect tradeoffs.
+* For storage and I/O:
+
+  * Understand queue depth and workload shape; test both latency and throughput under realistic concurrency.
+* For OS and systems programming:
+
+  * Be comfortable with processes vs threads, IPC, system calls, and the privilege boundary.
+  * Recognize the cost and mechanics of context switches and timer-driven preemption.
+* For containerization later in the course:
+
+  * Map back to process and namespace isolation; understand what is and is not “virtualized.”
+
+14. CLASS LOGISTICS AND TEAM WORK
+
+* Labs will be involved and are designed to be completed primarily during class sessions; consistent attendance is important for team progress.
+* The course will transition from initial lecture-style overviews to lab-driven, on-demand explanations.
