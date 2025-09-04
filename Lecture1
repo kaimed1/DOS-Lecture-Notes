@@ -1,110 +1,95 @@
-Introductory Assignments and Purpose
 
-The instructor began by explaining the importance of the early assignments. These are designed not only as tasks but as ways for the instructor to understand students and prepare them for the course.
+1. PURPOSE OF EARLY ASSIGNMENTS
 
-1. Autobiography
+* Autobiography: Write background, interests, pain points, and typical obstacles. Instructor uses this to tailor assignments and also to observe growth across semesters.
+* Resume/CV: Ensure you have an up-to-date resume for job fairs and applications. This is a low-stress check; currency matters more than format perfection.
+* Linux smoke test (PG-2): Verifies you can access and use OU Linux resources. Start early; VPN/off-campus access often fails right before deadlines. Old lab desktops in Devon (by the elevator) are available and have common tools installed.
+* Git smoke test: Refreshes or introduces Git. Sets you up for CI/CD in labs so every push triggers an automated build and test run.
 
-    The goal is to gain a deeper understanding of each student’s background, interests, and potential challenges.
-    This helps the instructor adapt assignments to better fit the class.
-    Over time, autobiographies also allow observation of how students grow and change over multiple semesters.
+2. PROGRAMMING ASSIGNMENT FOCUS (PG-0 C++ REFRESHER)
 
-2. Resume or CV
+* You will implement two tiny interpreters:
+  a) List interpreter: insert, remove, and print a list based on commands.
+  b) Key-value store interpreter: create keys, insert/update values, delete, and print.
+* Using built-in data structures is fine; difficulty is not the algorithm but the software process.
+* Required outcomes:
 
-    Initially created as a sophomore-level assignment to force students to have a resume ready for job fairs.
-    Now, it mainly ensures that each student has an up-to-date resume.
-    It is not meant to be overly stressful; provide a current version.
+  * Integrate tests with the build system.
+  * Achieve 100% code coverage.
+  * Run all tests under Valgrind (or equivalent) and fix issues until zero memory leaks.
 
-3. Linux Smoke Test (PG-2 Assignment)
+3. BUILD SYSTEM AND TESTING PRACTICES
 
-    Checks basic ability to use Linux on OU’s systems.
-    Intended to verify resources are available and help debug any setup problems early.
-    Students should begin early, since many last-minute issues occur with VPN access, especially off campus.
-    Machines available for use are older desktops in Devon, but they have the required tools installed.
+* Use Makefiles to automate compile/run/test/clean targets. Avoid manual compilation loops.
+* Coverage strategy: no single run hits all branches. Design a suite that covers:
 
-4. Git Smoke Test
+  * No arguments
+  * Too many arguments
+  * Even-number case
+  * Odd-number case
+    (Example context from class demo: this set forces every executable line to run at least once.)
+* Coverage tooling (e.g., gcov): instrument code, run tests, read reports, and add tests to cover missed lines/branches.
+* Memory correctness:
 
-    A refresher for those who have used Git, and an introduction for those who have not.
-    Students will practice pushing code to repositories that trigger automated builds and tests (continuous integration and delivery).
-    Builds the habit of testing early and automating testing workflows.
+  * Use Valgrind to catch “definitely lost”, invalid reads/writes, and use of uninitialized values.
+  * Interpret stack traces and line numbers to locate the defect.
+  * Iterate until reports show no leaks and no invalid accesses.
+* Standards and toolchains:
 
-Programming Assignments
+  * You control compiler standard (e.g., -std=c++20), but ensure it exists on the target build machine. Old lab machines may lag. Later CI containers may give you more control, but library/tool compatibility still matters.
 
-The first major assignment, PG-0 (C++ Refresher), focuses on programming fundamentals within the context of testing and build systems.
+4. READING AND REFLECTIONS
 
- Students will implement two small interpreters:
+* Queueing theory (first assignment):
 
-  1. List Manager: insert entries, remove entries, and print the list.
-  2. Key-Value Store: insert, delete, and print entries in a dictionary-like structure.
- Students may use built-in data structures; the difficulty lies not in coding but in testing and integration.
- Requirements include:
+  * Dense but foundational for performance analysis; gives abstractions to reason about utilization, waiting, throughput, and bottlenecks.
+  * Reflection requires summary plus thoughtful questions that connect to other concepts.
+* Additional media and papers:
 
-   Writing and integrating test cases.
-   Achieving 100% code coverage.
-   Running all tests under a memory leak detection tool (Valgrind) to ensure no leaks occur.
+  * Recorded talks/tutorials and research papers on distributed systems and performance.
+  * Early reflections are individual; later ones may be team-based with presentations.
+* Operating systems background:
 
-Testing, Code Coverage, and Build Systems
+  * Readings from “Operating Systems: Three Easy Pieces” to build intuition about processes, threads vs processes, virtualization, concurrency, locking, and resource management.
+  * This OS base supports later work on containers/virtualization and higher-level distributed systems material.
+* Distributed systems videos:
 
-The instructor emphasized the importance of structured testing and automation.
+  * A recurring playlist; every other week you will watch several segments and reflect to connect theory and practice.
 
- Testing Correctness
+5. PARTICIPATION POINTS (10% OF GRADE)
 
-   Code should be tested with various inputs (no arguments, multiple arguments, even/odd numbers).
-   No single test covers every branch of code, so multiple runs are needed.
-   Students should design a test suite to ensure all executable lines are covered.
+* Participation means engaged, documented activities, not mere attendance.
+* You need 10 participation points total. Examples:
 
- Build Automation
+  * Attend approved talks/events (1 point each if documented).
+  * Write thorough reading notes for the class to use.
+  * “Get a job” track: produce the initial artifact + reflections for 1 point; each relevant job application (distributed systems related) adds points.
+  * If you find an employer doing relevant work (including international), ask if it counts before applying.
+* Common pitfall: students lose points by not submitting proof or not communicating in time.
 
-   Manual compilation and execution is inefficient; instead, use Makefiles.
-   Targets can include building, running, cleaning, and testing code.
-   Make provides a standard, widely available tool for automating builds and linking dependencies.
+6. COURSE STRUCTURE AND RHYTHM
 
- Code Coverage Tools
+* The semester is front-loaded with simpler PG assignments to offset later, harder work.
+* Labs emphasize CI/CD and testing rigor: build servers run your test suites on every push.
+* After initial lectures, sessions shift to on-demand explanations driven by lab blockers and recurring conceptual sticking points.
+* Overarching goal: develop disciplined engineering habits (automated builds, thorough tests, coverage, leak detection) and connect them to systems concepts (queueing, OS, distributed systems).
 
-   Tools like `gcov` track which lines of code execute during tests.
-   Students must analyze results and create sufficient tests to reach full coverage.
-   Coverage reports highlight untested branches and indicate how many times each line was executed.
+7. PRACTICAL ADVICE AND WARNINGS
 
- Memory Leak Detection
+* Start the Linux smoke test early to avoid VPN and off-campus access failures.
+* Expect tool/version friction on older lab machines; choose standards and libraries that actually compile there.
+* For PG-0, prioritize:
 
-   Using Valgrind, students will run their test suites with instrumentation for memory access.
-   The tool helps identify unfreed allocations, invalid memory reads/writes, and uses of uninitialized values.
-   Reports include specific line references and stack traces for debugging.
-   Students are expected to resolve all memory issues until no leaks are detected.
+  * A clean Makefile (build/run/test/clean).
+  * A comprehensive test suite that drives coverage to 100%.
+  * Running that same suite under Valgrind until memory errors are eliminated.
+* Treat tests as first-class artifacts: they are part of the deliverable and are continuously executed by CI.
+* For reflections, aim for concise summaries plus specific, insightful questions that reveal where your understanding stops and how the material relates to performance or distributed design.
 
-Reading and Reflection Assignments
+8. WHAT THE INSTRUCTOR WILL BE LOOKING FOR
 
-The course includes several types of reading and media assignments:
-
- Queueing Theory
-
-   First assigned reading/video.
-   Dense but foundational for understanding system performance.
-   Provides abstractions for analyzing and predicting resource use.
-   Reflections require students to summarize, connect ideas, and raise questions.
-
- Other Readings
-
-   Conference talks, tutorials, and research papers related to distributed systems and system performance.
-   The early reflections will be done individually, while later ones may involve group work and presentations.
-   The operating systems book Operating Systems: Three Easy Pieces will be used to provide deeper context on resource management, concurrency, and virtualization.
-
-Participation Category
-
-Participation is graded not by attendance but through contributions to professional and academic development.
-
- Students must earn 10 participation points (worth 10% of the grade).
- Opportunities include:
-
-   Attending talks or events.
-   Writing thorough reading notes to share with the class.
-   Applying for jobs related to distributed systems (each application counts).
- The instructor maintains a long list of eligible activities.
- Students who fail to earn points typically do so because they neglect to submit proof or fail to communicate.
-
-Class Structure and Approach
-
- The course front-loads smaller, simpler assignments so that later, more complex ones are balanced out.
- Labs will focus heavily on continuous integration and testing practices.
- Lecture time will generally be minimal after the initial weeks. Instead, class sessions will be driven by labs and problem areas where students struggle.
- The overall emphasis is on systematic development practices: building with automation, testing thoroughly, detecting memory issues early, and connecting theoretical knowledge to practice.
-
+* Evidence that you can set up environments, use Linux, and manage code with Git.
+* A build system that is reproducible and portable enough to run on shared infrastructure.
+* Tests that illuminate correctness, edge cases, and code paths (not just happy paths).
+* Proactive use of tooling (coverage, Valgrind) to surface issues early.
+* Reflections that synthesize, connect topics, and seed meaningful class discussion.
